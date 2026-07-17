@@ -1,0 +1,74 @@
+import { ArrowDown, Mail } from "lucide-react"
+import GitHubIcon from "./GitHubIcon"
+import { profile } from "../data/profile"
+
+export default function Hero() {
+  return (
+    <section id="inicio" className="relative min-h-screen overflow-hidden pt-28">
+      <div className="grid-bg absolute inset-0 opacity-40" />
+      <div className="absolute -right-32 top-32 h-96 w-96 rounded-full bg-white/[0.03] blur-3xl" />
+
+      <div className="relative mx-auto max-w-6xl px-6 pb-24 pt-16">
+        <p className="animate-fade-up mb-6 text-xs uppercase tracking-[0.3em] text-carbon-400">
+          {profile.school} · {profile.role}
+        </p>
+
+        <h1
+          className="animate-fade-up font-display text-[clamp(2.5rem,8vw,5.5rem)] font-extrabold leading-[0.95] tracking-tight text-carbon-50"
+          style={{ animationDelay: "0.1s" }}
+        >
+          Código con
+          <br />
+          propósito.
+          <br />
+          <span className="text-carbon-400">Sin complicaciones.</span>
+        </h1>
+
+        <p
+          className="animate-fade-up mt-8 max-w-xl text-sm leading-relaxed text-carbon-200 md:text-base"
+          style={{ animationDelay: "0.2s" }}
+        >
+          {profile.tagline} Soy <strong className="text-carbon-50">{profile.name}</strong> — construyo
+          APIs, frontends y microservicios desde Guatemala.
+        </p>
+
+        <div
+          className="animate-fade-up mt-10 flex flex-wrap gap-4"
+          style={{ animationDelay: "0.3s" }}
+        >
+          <a
+            href="#proyectos"
+            className="rounded-full bg-carbon-50 px-8 py-3.5 text-xs font-medium uppercase tracking-wider text-carbon-950 transition hover:bg-white"
+          >
+            Ver proyectos
+          </a>
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-carbon-600 px-8 py-3.5 text-xs uppercase tracking-wider text-carbon-50 transition hover:border-carbon-400"
+          >
+            <GitHubIcon size={16} />
+            {profile.handle}
+          </a>
+          <a
+            href={`mailto:${profile.email}`}
+            className="inline-flex items-center gap-2 rounded-full border border-carbon-600 px-8 py-3.5 text-xs uppercase tracking-wider text-carbon-50 transition hover:border-carbon-400"
+          >
+            <Mail size={16} />
+            Contacto
+          </a>
+        </div>
+
+        <a
+          href="#stats"
+          className="animate-fade-up mt-24 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-carbon-400 transition hover:text-carbon-200"
+          style={{ animationDelay: "0.5s" }}
+        >
+          Scroll
+          <ArrowDown size={14} className="animate-bounce" />
+        </a>
+      </div>
+    </section>
+  )
+}
