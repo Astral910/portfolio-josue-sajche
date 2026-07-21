@@ -9,12 +9,25 @@ export default function Hero() {
       <div className="absolute -right-32 top-32 h-96 w-96 rounded-full bg-white/[0.03] blur-3xl" />
 
       <div className="relative mx-auto max-w-6xl px-6 pb-24 pt-16">
-        <p className="animate-fade-up mb-6 text-xs uppercase tracking-[0.3em] text-carbon-400">
+        <p className="animate-fade-up mb-4 text-xs uppercase tracking-[0.3em] text-carbon-400">
+          Bienvenida
+        </p>
+        <p
+          className="animate-fade-up mb-8 max-w-lg text-sm text-carbon-200"
+          style={{ animationDelay: "0.05s" }}
+        >
+          {profile.welcome}
+        </p>
+
+        <p
+          className="animate-fade-up mb-6 text-xs uppercase tracking-[0.3em] text-carbon-400"
+          style={{ animationDelay: "0.08s" }}
+        >
           {profile.school} · {profile.role}
         </p>
 
         <h1
-          className="animate-fade-up font-display text-[clamp(2.5rem,8vw,5.5rem)] font-extrabold leading-[0.95] tracking-tight text-carbon-50"
+          className="animate-fade-up hero-title text-carbon-50"
           style={{ animationDelay: "0.1s" }}
         >
           Código con
@@ -28,8 +41,9 @@ export default function Hero() {
           className="animate-fade-up mt-8 max-w-xl text-sm leading-relaxed text-carbon-200 md:text-base"
           style={{ animationDelay: "0.2s" }}
         >
-          {profile.tagline} Soy <strong className="text-carbon-50">{profile.name}</strong> — construyo
-          APIs, frontends y microservicios desde Guatemala.
+          <strong className="text-carbon-50">{profile.name}</strong>
+          {" — "}
+          {profile.role}. {profile.tagline}
         </p>
 
         <div
@@ -49,7 +63,7 @@ export default function Hero() {
             className="inline-flex items-center gap-2 rounded-full border border-carbon-600 px-8 py-3.5 text-xs uppercase tracking-wider text-carbon-50 transition hover:border-carbon-400"
           >
             <GitHubIcon size={16} />
-            {profile.handle}
+            GitHub
           </a>
           <a
             href={`mailto:${profile.email}`}
@@ -61,11 +75,11 @@ export default function Hero() {
         </div>
 
         <a
-          href="#stats"
+          href="#sobre-mi"
           className="animate-fade-up mt-24 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-carbon-400 transition hover:text-carbon-200"
           style={{ animationDelay: "0.5s" }}
         >
-          Scroll
+          Continuar
           <ArrowDown size={14} className="animate-bounce" />
         </a>
       </div>

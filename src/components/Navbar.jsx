@@ -3,9 +3,13 @@ import { Menu, X } from "lucide-react"
 import { profile } from "../data/profile"
 
 const links = [
-  { href: "#inicio", label: "Inicio" },
+  { href: "#inicio", label: "Bienvenida" },
+  { href: "#sobre-mi", label: "Sobre mí" },
+  { href: "#datos", label: "Datos" },
+  { href: "#skills", label: "Habilidades" },
+  { href: "#experiencia", label: "CV" },
+  { href: "#galeria", label: "Galería" },
   { href: "#proyectos", label: "Proyectos" },
-  { href: "#skills", label: "Skills" },
   { href: "#contacto", label: "Contacto" },
 ]
 
@@ -27,17 +31,17 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:px-6">
         <a href="#inicio" className="font-display text-lg font-bold tracking-tight text-carbon-50">
           js<span className="text-carbon-400">.</span>sajche
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-4 lg:flex xl:gap-5">
           {links.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="text-xs uppercase tracking-widest text-carbon-200 transition hover:text-carbon-50"
+                className="text-[10px] uppercase tracking-widest text-carbon-200 transition hover:text-carbon-50"
               >
                 {link.label}
               </a>
@@ -48,7 +52,7 @@ export default function Navbar() {
               href={profile.github}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full border border-carbon-600 bg-carbon-50 px-5 py-2.5 text-xs font-medium uppercase tracking-wider text-carbon-950 transition hover:bg-white"
+              className="rounded-full border border-carbon-600 bg-carbon-50 px-4 py-2 text-[10px] font-medium uppercase tracking-wider text-carbon-950 transition hover:bg-white"
             >
               GitHub
             </a>
@@ -57,7 +61,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="md:hidden text-carbon-50"
+          className="text-carbon-50 lg:hidden"
           onClick={() => setOpen(!open)}
           aria-label="Menú"
         >
@@ -66,8 +70,8 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="border-t border-carbon-600/50 bg-carbon-900 px-6 py-6 md:hidden">
-          <ul className="flex flex-col gap-4">
+        <div className="border-t border-carbon-600/50 bg-carbon-900 px-6 py-6 lg:hidden">
+          <ul className="flex flex-col gap-3">
             {links.map((link) => (
               <li key={link.href}>
                 <a
@@ -79,14 +83,22 @@ export default function Navbar() {
                 </a>
               </li>
             ))}
-            <li>
+            <li className="flex flex-wrap gap-3 pt-2">
               <a
                 href={profile.github}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-block rounded-full border border-carbon-600 px-5 py-2 text-xs uppercase tracking-wider"
+                className="rounded-full border border-carbon-600 px-4 py-2 text-xs uppercase tracking-wider"
               >
                 GitHub
+              </a>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-carbon-600 px-4 py-2 text-xs uppercase tracking-wider"
+              >
+                LinkedIn
               </a>
             </li>
           </ul>

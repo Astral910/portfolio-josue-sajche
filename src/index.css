@@ -40,6 +40,14 @@ body {
   font-family: var(--font-display);
 }
 
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 6.5vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+
 .grid-bg {
   background-image:
     linear-gradient(var(--color-glow) 1px, transparent 1px),
